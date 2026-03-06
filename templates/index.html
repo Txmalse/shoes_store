@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SneakStreet — магазин кросівок</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <script defer src="assets/js/main.js"></script>
+</head>
+<body>
+  <!-- NAV -->
+  <header class="nav">
+    <div class="container nav-row">
+      <a class="brand" href="#">Sneaker Store</a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#">Новинки</a>
+        <a href="#">Популярні</a>
+        <a href="#">Про нас</a>
+        <a href="#">Контакти</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" title="Пошук">
+          <i class="fa fa-search" aria-hidden="true"></i>
+        </button>
+        <button class="icon-btn" aria-label="Кошик" title="Кошик">
+          <i class="fas fa-shopping-bag"></i>
+          <span class="badge">2</span>
+        </button>
+        <button id="burger" class="burger" aria-label="Мобільне меню">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="hero-text">
+        <h1>Новий сезон — новий крок</h1>
+        <p>Ексклюзивні кросівки. Обирай стиль, комфорт і якість.</p>
+        <div class="hero-cta">
+          <a class="btn primary" href="#">Переглянути колекцію</a>
+          <a class="btn ghost" href="#">Знижки</a>
+        </div>
+      </div>
+      <div class="hero-image">
+        <img src="assets/img/hero-sneaker.jpg" alt="Sneaker hero image" />
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <main class="container">
+    <section class="products-header">
+      <h2>Популярні</h2>
+      <div class="controls">
+        <label>
+          <span class="small">Сортувати:</span>
+          <select id="sortSelect">
+            <option value="pop">За популярністю</option>
+            <option value="new">Нові</option>
+            <option value="price_asc">Ціна ↑</option>
+            <option value="price_desc">Ціна ↓</option>
+          </select>
+        </label>
+      </div>
+    </section>
+
+    <section class="grid" id="productGrid">
+      <!-- Приклад картки. Для Flask/Jinja: повторювати через цикл -->
+      <!-- {% for product in products %} ... {% endfor %} -->
+      <article class="card">
+        <div class="card-media">
+          <img src="assets/img/sneaker-1.jpg" alt="Sneaker 1" />
+          <button class="fav" aria-label="Додати до обраного">❤</button>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">AirSwift Runner</h3>
+          <p class="muted">Чоловічі • Розміри 40–45</p>
+          <div class="card-foot">
+            <div class="price">₴2,499</div>
+            <button class="btn small" onclick="openQuickView(this)">Швидкий перегляд</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-media">
+          <img src="assets/img/sneaker-2.jpg" alt="Sneaker 2" />
+          <button class="fav">❤</button>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">CloudStride</h3>
+          <p class="muted">Унісекс • Розміри 36–44</p>
+          <div class="card-foot">
+            <div class="price">₴1,899</div>
+            <button class="btn small" onclick="openQuickView(this)">Швидкий перегляд</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Додай більше карток за цим шаблоном -->
+    </section>
+  </main>
+
+  <!-- QUICK VIEW MODAL -->
+  <div id="quickView" class="modal" aria-hidden="true">
+    <div class="modal-dialog">
+      <button class="modal-close" onclick="closeQuickView()">✕</button>
+      <div class="modal-grid">
+        <div class="modal-media">
+          <img id="qvImg" src="assets/img/neaker-1.jpg" alt="Preview" />
+        </div>
+        <div class="modal-body">
+          <h3 id="qvTitle">AirSwift Runner</h3>
+          <p class="muted">Короткий опис моделі, матеріали та переваги.</p>
+          <div class="price-large">₴2,499</div>
+          <div class="modal-actions">
+            <button class="btn primary">Додати в кошик</button>
+            <button class="btn ghost" onclick="closeQuickView()">Закрити</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <h4>Sneaker Store</h4>
+        <p>Магазин кросівок — стиль та комфорт щодня.</p>
+      </div>
+      <div>
+        <h5>Посилання</h5>
+        <a href="#">Каталог</a>
+        <a href="#">Доставка</a>
+        <a href="#">Повернення</a>
+      </div>
+      <div>
+        <h5>Контакти</h5>
+        <p>email@domain.com</p>
+        <p>+380 00 000 0000</p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <small>© <span id="year"></span> Sneaker Store — Всі права захищені</small>
+    </div>
+  </footer>
+
+</body>
+</html>

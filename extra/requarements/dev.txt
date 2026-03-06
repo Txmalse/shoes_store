@@ -1,0 +1,2 @@
+# same requarements in prod
+-prod.txt
